@@ -4,8 +4,8 @@ Internship project at NIO, 2026. A Piper 6-axis arm mounted on an AgileX LIMO mo
 Built and tested in ROS 2 + Gazebo; the camera's ArUco accuracy was measured on real hardware. **Final button-press error went from over 20 mm to under 5 mm.**
 
 <p align="center">
-  <img src="media/sim_gazebo.jpg" width="640" alt="LIMO with Piper arm in Gazebo and RViz">
-  <br><em>LIMO + Piper simulation in Ignition Gazebo and RViz</em>
+  <img src="media/system_demo.gif" width="400" alt="Full task run in simulation, 4x speed">
+  <br><em>A full run in simulation at 4× speed: Gazebo view (top) and wrist camera (bottom). <a href="media/system_demo.mp4">Full video (78 s)</a></em>
 </p>
 
 ## System
@@ -18,6 +18,11 @@ flowchart LR
     D --> E[Phase 2: Cartesian<br/>3 cm pre-point → target]
     E --> F[Press / dwell 2 s<br/>then return home]
 ```
+
+<p align="center">
+  <img src="media/sim_gazebo.jpg" width="640" alt="LIMO with Piper arm in Gazebo and RViz">
+  <br><em>LIMO + Piper simulation in Ignition Gazebo and RViz</em>
+</p>
 
 - **Robot model**: a combined URDF of the LIMO base, the Piper arm, a wrist camera mount and the camera, with collision bodies for the base, arm mount and pan-tilt mount so that MoveIt 2 plans around the vehicle.
 - **Simulated camera**: Gazebo camera plugin matched to the Gemini 336L (1280×800, 90° × 64° field of view), about 26 fps.
