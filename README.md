@@ -1,7 +1,7 @@
 # Mobile manipulator for power-room inspection (LIMO + Piper)
 
 Internship project at NIO, 2026. A Piper 6-axis arm mounted on an AgileX LIMO mobile base, with an Orbbec Gemini 336L camera on the wrist, finds ArUco markers on an electrical cabinet and presses buttons, lights up screens and inspects them.
-Built and tested in ROS 2 + Gazebo; the camera's ArUco accuracy was measured on real hardware. **Final button-press error went from over 20 mm to under 5 mm.**
+Built and tested in ROS 2 + Gazebo. **Final button-press error went from over 20 mm to under 5 mm.**
 
 <p align="center">
   <img src="media/system_demo.gif" width="400" alt="Full task run in simulation, 4x speed">
@@ -48,24 +48,6 @@ The cabinet tasks need the gripper to arrive straight in front of a small target
 Final strategy: **RRTConnect (or CHOMP) to a pre-point 8 cm in front, then a Cartesian approach to 3 cm and the target**, a 2 s dwell, and RRTConnect back home. One button press takes about 15–30 s in total.
 
 Tasks implemented: pressing a button, lighting up a screen, and inspecting the upper and lower screens for 5 s each.
-
-## Camera accuracy on real hardware
-
-| | |
-|---|---|
-| <img src="media/aruco_setup.jpg" width="330"><br><em>Distance test: 50 mm ArUco marker at 50–300 mm</em> | <img src="media/fov_setup.jpg" width="330"><br><em>Field-of-view test: marker moved sideways in 20 mm steps</em> |
-| <img src="media/aruco_detection.jpg" width="330"><br><em>Detected marker pose and off-axis angle</em> | |
-
-- **Distance test** (100 samples per distance, 95th percentile error):
-  - 50–200 mm: X and Y within 0.15 mm, Z within 0.10–0.16 mm.
-  - 300 mm: Z error rises to 0.53 mm, so 300 mm is the edge of the useful range.
-  - Z reads a constant 2–4 mm long because the camera reports from its optical centre, not its front glass; this is a fixed offset that calibration removes.
-- **Field-of-view edge test**: moving the marker sideways up to about 38° off-axis, X readings stay within 0.5–2.0 mm of the nominal shift, with repeatability (95th percentile) under 0.07 mm.
-
-<p align="center">
-  <img src="media/camera_mount.png" width="760" alt="Wrist camera mount iterations">
-  <br><em>Wrist camera mount for the Piper arm, three iterations (3D printed)</em>
-</p>
 
 ---
 
